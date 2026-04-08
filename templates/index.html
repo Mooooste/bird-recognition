@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bird Recognition</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="app">
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🐦</span>
+            <div>
+                <h1>Bird Recognition</h1>
+                <p class="sub">AI-powered bird species identification</p>
+            </div>
+        </div>
+        <span class="model-badge">Model: {{ model_name }}</span>
+    </header>
+
+    <!-- Upload Area -->
+    <div class="upload-area" id="upload-area">
+        <div class="upload-content">
+            <div class="upload-icon">📷</div>
+            <h2>Drop an image here</h2>
+            <p>or click to browse — JPG, PNG, WEBP supported</p>
+            <input type="file" id="file-input" accept="image/*" hidden>
+            <button class="btn" id="btn-browse">Choose Image</button>
+        </div>
+        <div class="upload-preview" id="upload-preview" style="display:none;">
+            <img id="preview-img" alt="Preview">
+            <button class="btn" id="btn-classify">Identify Bird</button>
+            <button class="btn btn-ghost" id="btn-clear">Clear</button>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading" style="display:none;">
+        <div class="spinner"></div>
+        <p>Analyzing image...</p>
+    </div>
+
+    <!-- Results -->
+    <div id="results" style="display:none;">
+        <!-- Top Prediction -->
+        <div class="result-card" id="top-result">
+            <div class="result-header">
+                <div class="result-img-wrap">
+                    <img id="result-img" alt="Bird">
+                </div>
+                <div class="result-info">
+                    <span class="result-label" id="result-label">--</span>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidence-fill"></div>
+                    </div>
+                    <span class="confidence-text" id="confidence-text">--</span>
+                    <span class="inference-time" id="inference-time"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bird Info -->
+        <div class="info-card" id="info-card" style="display:none;">
+            <h3>About this bird</h3>
+            <div class="info-grid">
+                <div class="info-item"><span class="info-label">Family</span><span id="info-family">--</span></div>
+                <div class="info-item"><span class="info-label">Habitat</span><span id="info-habitat">--</span></div>
+                <div class="info-item"><span class="info-label">Diet</span><span id="info-diet">--</span></div>
+            </div>
+            <div class="fun-fact" id="info-fact"></div>
+        </div>
+
+        <!-- All Predictions -->
+        <div class="predictions-card">
+            <h3>All Predictions</h3>
+            <div id="predictions-list"></div>
+        </div>
+
+        <!-- Try Another -->
+        <button class="btn btn-full" id="btn-another">Try Another Image</button>
+    </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
